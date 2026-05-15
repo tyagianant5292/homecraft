@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homecraft-config
+  namespace: homecraft
+data:
+  NEXT_PUBLIC_SITE_NAME: "HomeCraft"
+  NEXT_PUBLIC_SITE_URL: "http://localhost"
+  NODE_ENV: "production"

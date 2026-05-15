@@ -1,0 +1,54 @@
+replicaCount: 1
+
+image:
+  repository: homecraft
+  tag: latest
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: localhost
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+probes:
+  readiness:
+    path: /
+    port: 3000
+    initialDelaySeconds: 15
+    periodSeconds: 5
+  liveness:
+    path: /
+    port: 3000
+    initialDelaySeconds: 30
+    periodSeconds: 10
+
+config:
+  NEXT_PUBLIC_SITE_NAME: "HomeCraft"
+  NEXT_PUBLIC_SITE_URL: "http://localhost"
+  NODE_ENV: "production"
+
+secrets:
+  DATABASE_PASSWORD: "homecraft123"
+  NEXTAUTH_SECRET: "local-dev-secret-key"
